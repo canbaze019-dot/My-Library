@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#8a5a34">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="My Library">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
+<title>My Library</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <!-- AUTH -->
+  <section id="view-auth" class="view view-auth active">
+    <div class="auth-content">
+      <h1 class="app-title auth-title">My Library</h1>
+      <p class="app-subtitle auth-subtitle">Sign in to reach your books from any device.</p>
+
+      <button id="google-signin-btn" class="google-signin-btn">
+        <svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg">
+          <path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.9c1.7-1.57 2.7-3.88 2.7-6.62z"/>
+          <path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.9-2.26c-.8.54-1.84.86-3.06.86-2.35 0-4.34-1.59-5.05-3.72H.96v2.33A9 9 0 0 0 9 18z"/>
+          <path fill="#FBBC05" d="M3.95 10.7A5.4 5.4 0 0 1 3.67 9c0-.59.1-1.17.28-1.7V4.97H.96A9 9 0 0 0 0 9c0 1.45.35 2.83.96 4.03l2.99-2.33z"/>
+          <path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58C13.46.89 11.43 0 9 0A9 9 0 0 0 .96 4.97l2.99 2.33C4.66 5.17 6.65 3.58 9 3.58z"/>
+        </svg>
+        Sign in with Google
+      </button>
+      <div id="auth-status" class="status"></div>
+    </div>
+  </section>
+
+  <!-- HOME -->
+  <section id="view-home" class="view view-home">
+    <div class="bookshelf-bg" aria-hidden="true">
+      <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="800" fill="#c9a876"/>
+        <g id="shelf-rows"></g>
+      </svg>
+    </div>
+    <div class="home-overlay"></div>
+
+    <div class="home-content">
+      <button id="sign-out-btn" class="sign-out-btn">Sign out</button>
+      <h1 class="app-title">My Library</h1>
+      <p class="app-subtitle">Scan it. Shelve it. Discover more.</p>
+
+      <div class="home-cards">
+        <button class="home-card" data-goto="add">
+          <span class="home-card-icon">📷</span>
+          <span class="home-card-label">Add a Book</span>
+          <span class="home-card-sub">Scan a barcode or type an ISBN</span>
+        </button>
+        <button class="home-card" data-goto="library">
+          <span class="home-card-icon">📚</span>
+          <span class="home-card-label">My Library</span>
+          <span class="home-card-sub">Browse and search your books</span>
+        </button>
+        <button class="home-card" data-goto="discover">
+          <span class="home-card-icon">✨</span>
+          <span class="home-card-label">Discover</span>
+          <span class="home-card-sub">Get book suggestions for you</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADD -->
+  <section id="view-add" class="view">
+    <header class="view-header">
+      <button class="back-btn" data-goto="home" aria-label="Back">‹</button>
+      <h2>Add a Book</h2>
+    </header>
+
+    <div class="view-body">
+      <div id="scanner-box" class="scanner-box">
+        <div id="qr-reader"></div>
+        <button id="start-scan-btn" class="primary-btn">Start Camera Scan</button>
+        <button id="stop-scan-btn" class="secondary-btn hidden">Stop Camera</button>
+      </div>
+
+      <div class="divider"><span>or type it</span></div>
+
+      <form id="isbn-form" autocomplete="off">
+        <input id="isbn-input" type="text" inputmode="numeric" placeholder="Enter ISBN">
+        <button type="submit" class="primary-btn">Add</button>
+      </form>
+
+      <div id="add-status" class="status"></div>
+    </div>
+  </section>
+
+  <!-- LIBRARY -->
+  <section id="view-library" class="view">
+    <header class="view-header">
+      <button class="back-btn" data-goto="home" aria-label="Back">‹</button>
+      <h2>My Library</h2>
+      <span id="lib-count" class="lib-count"></span>
+    </header>
+
+    <div class="view-body">
+      <input id="search-input" type="text" placeholder="Search title, author, ISBN...">
+      <div id="book-grid" class="book-grid"></div>
+    </div>
+  </section>
+
+  <!-- DISCOVER -->
+  <section id="view-discover" class="view">
+    <header class="view-header">
+      <button class="back-btn" data-goto="home" aria-label="Back">‹</button>
+      <h2>Discover</h2>
+    </header>
+
+    <div class="view-body">
+      <div id="quiz-panel">
+        <p class="quiz-question">What do you like reading? (pick a few)</p>
+        <div id="genre-options" class="chip-group">
+          <button class="chip" data-genre="fantasy">Fantasy</button>
+          <button class="chip" data-genre="sci-fi">Sci-Fi</button>
+          <button class="chip" data-genre="mystery">Mystery/Thriller</button>
+          <button class="chip" data-genre="romance">Romance</button>
+          <button class="chip" data-genre="nonfiction">Non-fiction</button>
+          <button class="chip" data-genre="history">History</button>
+          <button class="chip" data-genre="biography">Biography</button>
+          <button class="chip" data-genre="horror">Horror</button>
+          <button class="chip" data-genre="classics">Classics</button>
+          <button class="chip" data-genre="young-adult">Young Adult</button>
+        </div>
+
+        <p class="quiz-question">What are you in the mood for?</p>
+        <div id="mood-options" class="chip-group">
+          <button class="chip mood-chip" data-mood="popular">Popular &amp; well-loved</button>
+          <button class="chip mood-chip" data-mood="random">Something different</button>
+        </div>
+
+        <p class="quiz-question">How long a book do you want?</p>
+        <div id="length-options" class="chip-group">
+          <button class="chip length-chip" data-length="short">Quick read</button>
+          <button class="chip length-chip" data-length="any">Doesn't matter</button>
+          <button class="chip length-chip" data-length="long">Epic &amp; long</button>
+        </div>
+
+        <p class="quiz-question">A book or author you already love? <span class="optional-tag">(optional)</span></p>
+        <input id="favorite-input" type="text" placeholder="e.g. Brandon Sanderson, Dune...">
+
+        <button id="get-suggestions-btn" class="primary-btn">Get Suggestions</button>
+      </div>
+
+      <div id="suggestions-status" class="status"></div>
+      <div id="suggestions-grid" class="book-grid"></div>
+    </div>
+  </section>
+
+  <!-- BOOK DETAIL MODAL -->
+  <div id="book-modal" class="modal-overlay hidden">
+    <div class="modal-sheet">
+      <button id="modal-close-btn" class="modal-close" aria-label="Close">&times;</button>
+      <div class="modal-body">
+        <img id="modal-cover" class="modal-cover" src="" alt="">
+        <h3 id="modal-title"></h3>
+        <div id="modal-authors" class="modal-authors"></div>
+        <div id="modal-rating" class="modal-rating"></div>
+        <div id="modal-breakdown" class="rating-breakdown"></div>
+        <p id="modal-description" class="modal-description">Loading summary...</p>
+        <button id="modal-add-btn" class="primary-btn">+ Add to library</button>
+      </div>
+    </div>
+  </div>
+
+<script src="https://accounts.google.com/gsi/client"></script>
+<script src="/static/vendor/html5-qrcode.min.js"></script>
+<script src="/static/drive.js"></script>
+<script src="/static/books-api.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
