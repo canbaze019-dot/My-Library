@@ -1,10 +1,11 @@
-const CACHE = "my-library-v2";
+const CACHE = "my-library-v3";
 const SHELL = [
   "/",
   "/static/style.css",
   "/static/app.js",
   "/static/drive.js",
   "/static/books-api.js",
+  "/static/gemini.js",
   "/static/vendor/html5-qrcode.min.js",
   "/static/icons/icon-192.png",
   "/static/icons/icon-512.png",
